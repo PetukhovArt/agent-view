@@ -161,5 +161,5 @@ Leave `main` unpushed: a push to `main` carrying an untagged version publishes i
 
 A release batches several such changes and starts only when the user asks for one: rename `## Unreleased` to `## x.y.z (<date>)` and add an empty `## Unreleased` above it, run
 `npm version <major|minor|patch>` (the `version` hook syncs `.claude-plugin/plugin.json`), then push.
-`.github/workflows/release.yml` publishes to npm, creates the tag and writes the GitHub release with that
+`.github/workflows/release.yml` publishes to npm through trusted publishing (OIDC: no token secret; the trusted publisher on npmjs.com names `PetukhovArt/agent-view` and `release.yml`, so renaming the workflow file breaks publish), creates the tag and writes the GitHub release with that
 CHANGELOG section as its body. A missing CHANGELOG section fails the run before `npm publish`.

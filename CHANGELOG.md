@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added npm provenance: each version is published from the GitHub release workflow through npm trusted publishing, with a signed statement of the commit and workflow that built it
+
 ## 0.28.0 (2026-11-23)
 
 - Added `audit --scene`: audits a canvas scene through the app scene hook, whose nodes may now carry `bounds` (page CSS px), `id` and `parent`; reports `scene-text-out`, `scene-overlap` and `scene-offscreen` in the same shape and exit codes as `audit`, and exits 2 saying so when the engine, the hook or the nodes give no bounds

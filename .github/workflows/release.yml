@@ -73,11 +73,14 @@ jobs:
         with:
           version: 9
 
+      # Trusted publishing (OIDC) needs Node >= 22.14 and npm >= 11.5.1.
+      # No registry-url: it would write an .npmrc that expects NODE_AUTH_TOKEN.
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
-          registry-url: https://registry.npmjs.org
+
+      - run: npm install -g npm@^11.5.1
 
       - run: pnpm install --frozen-lockfile
 
@@ -107,9 +110,11 @@ jobs:
           grep -q '[^[:space:]]' RELEASE_NOTES.md ||
             { echo "::error::CHANGELOG.md has no '## $VERSION (YYYY-MM-DD)' section"; exit 1; }
 
+      # Trusted publishing: npm trades the job's OIDC token (id-token: write)
+      # for a one-time publish token and attaches provenance. The trusted
+      # publisher on npmjs.com names this repo and this workflow file, so a
+      # renamed release.yml cannot publish.
       - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       # Only when the run came from main — a tag push already has one.
       - name: Tag this version
