@@ -1,0 +1,11 @@
+{
+  "name": "agent-view",
+  "version": "0.28.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "PetukhovArt",
+    "url": "https://github.com/PetukhovArt"
+  },
+  "homepage": "https://github.com/PetukhovArt/agent-view",
+  "repository": "https://github.com/PetukhovArt/agent-view"
+}

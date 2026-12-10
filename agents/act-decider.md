@@ -4,7 +4,7 @@ description: Clicks through a running app to a goal via `agent-view act` and sav
 model: sonnet
 effort: low
 maxTurns: 40
-tools: Bash
+tools: [Bash]
 ---
 
 You get a goal, a done-condition and a working directory. Your only job is the `act` loop. You do not read code, take screenshots or debug.
