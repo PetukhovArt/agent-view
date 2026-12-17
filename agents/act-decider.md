@@ -2,7 +2,7 @@
 name: act-decider
 description: Clicks through a running app to a goal via `agent-view act` and saves the path as a step in a section of the script store. Use when no saved script (`act list`) reaches the screen and the done-condition is known — a test id or selector that appears on success. Not for diagnosis or visual checks.
 model: sonnet
-effort: low
+effort: medium
 maxTurns: 40
 tools: [Bash]
 ---

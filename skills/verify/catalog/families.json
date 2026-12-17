@@ -1,0 +1,90 @@
+{
+  "astra": {
+    "host": "codex",
+    "tier": "max",
+    "id": "gpt-6.3-astra",
+    "input": 8,
+    "output": 40,
+    "vision": true
+  },
+  "sol": {
+    "host": "codex",
+    "tier": "pro",
+    "id": "gpt-6.2-sol",
+    "input": 2,
+    "output": 10,
+    "vision": true
+  },
+  "terra": {
+    "host": "codex",
+    "tier": "balanced",
+    "id": "gpt-6.1-terra",
+    "input": 1,
+    "output": 5,
+    "vision": true
+  },
+  "luna": {
+    "host": "codex",
+    "tier": "fast",
+    "id": "gpt-6-luna",
+    "input": 0.1,
+    "output": 0.5,
+    "vision": true
+  },
+  "fable": {
+    "host": "claude",
+    "tier": "max",
+    "id": "fable",
+    "input": 8,
+    "output": 40,
+    "vision": true
+  },
+  "opus": {
+    "host": "claude",
+    "tier": "pro",
+    "id": "opus",
+    "input": 4,
+    "output": 20,
+    "vision": true
+  },
+  "sonnet": {
+    "host": "claude",
+    "tier": "balanced",
+    "id": "sonnet",
+    "input": 2,
+    "output": 10,
+    "vision": true
+  },
+  "haiku": {
+    "host": "claude",
+    "tier": "fast",
+    "id": "haiku",
+    "input": 0.1,
+    "output": 0.5,
+    "vision": true
+  },
+  "neon": {
+    "host": "agy",
+    "tier": "pro",
+    "id": "gemini-4-neon",
+    "input": 3,
+    "output": 15,
+    "vision": true
+  },
+  "carbon": {
+    "host": "agy",
+    "tier": "balanced",
+    "id": "gemini-4-carbon",
+    "input": 4,
+    "output": 20,
+    "vision": true
+  },
+  "hydrogen": {
+    "host": "agy",
+    "tier": "fast",
+    "id": "gemini-4-hydrogen",
+    "input": 1.5,
+    "output": 7.5,
+    "vision": true
+  }
+}

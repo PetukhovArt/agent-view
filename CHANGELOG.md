@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Changed UI recording to use Balanced at medium effort and visual checks to use a vision model at high effort.
+
 - Added npm provenance: each version is published from the GitHub release workflow through npm trusted publishing, with a signed statement of the commit and workflow that built it
 
 ## 0.28.0 (2026-11-23)

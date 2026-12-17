@@ -5,6 +5,12 @@ description: "Inspects and drives a running app over CDP with agent-view: DOM, s
 
 # Visual Verification with agent-view
 
+## Model selection
+
+Prefer saved replay before spawning an agent. For recording with act-decider use at least Balanced with medium effort. For visual judgment use a vision-capable Balanced model with high effort or better. Keep visual judgment separate from act-decider. Pass the selected model and effort explicitly on a fresh spawn. When doing the work yourself, check the session meets the requirement first.
+
+Resolve a model with `node "<skill>/catalog/select.mjs" <host> balanced medium` for recording or `node "<skill>/catalog/select.mjs" <host> balanced high --vision` for visual work. Here <skill> is the directory of this file and <host> is claude, codex or agy. If the host has no mapping, select a compatible model from its inventory. Report unavailable capabilities or effort instead of silently lowering the requirement. Never upgrade to Max automatically.
+
 `agent-view` inspects and drives a running desktop app over Chrome DevTools Protocol.
 
 ## Prerequisites
