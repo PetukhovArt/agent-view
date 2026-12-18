@@ -5,11 +5,15 @@
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "agent-view": "dist/cli/index.js"
+    "agent-view": "dist/cli/index.js",
+    "agent-view-install-codex-role": "scripts/install-codex-role.mjs"
   },
   "files": [
     "dist",
     ".claude-plugin",
+    "plugin.json",
+    "assets/logo.svg",
+    "scripts/install-codex-role.mjs",
     "agents",
     "skills",
     "README.md",
@@ -20,7 +24,7 @@
     "dev": "tsx src/cli/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "version": "node scripts/sync-plugin-version.mjs && git add .claude-plugin/plugin.json",
+    "version": "node scripts/sync-plugin-version.mjs && git add .claude-plugin/plugin.json plugin.json",
     "prepublishOnly": "pnpm build"
   },
   "keywords": [

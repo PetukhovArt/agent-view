@@ -66,22 +66,39 @@ chromium --remote-debugging-port=9876
 
 ## Agents
 
-Any agent that runs shell commands can call the CLI. The `verify` skill teaches it the cheap-checks-first workflow ([workflow](docs/workflow.md)); install it once per agent:
+Any agent that runs shell commands can call the CLI. The `verify` skill teaches it the [verification workflow](docs/workflow.md).
+After the global npm install, run the commands for your agent in PowerShell or a POSIX shell.
+Keep the npm package installed. The plugin files come from that same version.
 
 <details open><summary><b>Claude Code</b>: the skill and the <code>act-decider</code> agent</summary>
 
 ```bash
-claude plugin marketplace add PetukhovArt/agent-view
+claude plugin marketplace add "$(npm root -g)/@petukhovart/agent-view"
 claude plugin install agent-view@agent-view
 ```
+</details>
+
+<details><summary><b>Antigravity CLI (AGY)</b></summary>
+
+```bash
+agy plugin install "$(npm root -g)/@petukhovart/agent-view"
+agy plugin list --json
+```
+
+Look for `verify` under skills and `act-decider` under agents.
 </details>
 
 <details><summary><b>Codex</b></summary>
 
 ```bash
-codex plugin marketplace add PetukhovArt/agent-view
+codex plugin marketplace add "$(npm root -g)/@petukhovart/agent-view"
 codex plugin add agent-view@agent-view
+agent-view-install-codex-role
 ```
+
+The plugin supplies `verify`. The last command comes with the global npm install and creates
+`act-decider.toml` in `$CODEX_HOME/agents` (default `~/.codex/agents`). Run it again after upgrades.
+If the role differs, move the old file aside first. Existing customizations are never overwritten.
 </details>
 
 <details><summary><b>Cursor, OpenCode, Grok and other agents</b></summary>
@@ -91,7 +108,8 @@ npx skills@latest add PetukhovArt/agent-view -a <agent>   # cursor, opencode, ..
 ```
 </details>
 
-Then describe what must be true:
+Start a new session in the target project. If delegation is unavailable, `verify` can record and replay
+steps directly with `agent-view act`. Describe what must be true:
 
 ```text
 Verify: after clicking Save, the button stays disabled until the request completes. No console errors.

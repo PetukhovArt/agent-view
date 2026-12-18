@@ -7,9 +7,9 @@ description: "Inspects and drives a running app over CDP with agent-view: DOM, s
 
 ## Model selection
 
-Prefer saved replay before spawning an agent. For recording with act-decider use at least Balanced with medium effort. For visual judgment use a vision-capable Balanced model with high effort or better. Keep visual judgment separate from act-decider. Pass the selected model and effort explicitly on a fresh spawn. When doing the work yourself, check the session meets the requirement first.
+Replay first. Where model selection is available, prefer Balanced with medium effort for recording and a vision-capable Balanced model with high effort for visual judgment. Keep visual judgment separate from act-decider. Pass the model and effort on a fresh spawn when supported. Never upgrade to Max automatically.
 
-Resolve a model with `node "<skill>/catalog/select.mjs" <host> balanced medium` for recording or `node "<skill>/catalog/select.mjs" <host> balanced high --vision` for visual work. Here <skill> is the directory of this file and <host> is the current host ID. Any provider can supply a local inventory under `inventories.<host>` in `~/.config/model-catalog/overrides.json` with entries such as `{"id":"local/model","tier":"balanced","efforts":["medium","high"],"vision":true}`. If the host has no mapping, select a compatible model from its inventory. Report unavailable capabilities or effort instead of silently lowering the requirement. Never upgrade to Max automatically.
+Optional lookup: `node "<skill>/catalog/select.mjs" <host> balanced medium` or `balanced high --vision`, where <skill> is this directory and <host> is `agy`, `claude` or `codex`. If lookup or delegation is unavailable, use the current session for CLI work. Report missing capabilities and only judge screenshots with image input.
 
 `agent-view` inspects and drives a running desktop app over Chrome DevTools Protocol.
 
@@ -148,9 +148,12 @@ Navigation is a recorded path, re-explored only when it broke:
 3. No script fits: record the missing steps, one small action each. A step or use case lies in the section of the area
    of its done condition: the screen it sits on, not the component (`billing__invoices__…` → `billing`; a widget
    on the workspace → `workspace`), whatever areas it passes through. Hand the goal, a done condition and a name
-   `<area>-<target>` (`settings-users-open`) to the `act-decider` agent where the harness has it (the Claude Code plugin ships it), which derives the section from the done
-   condition, or drive
-   `act start … --save <name> --in <section> --note "…"` yourself. Then, when the flow is worth repeating, chain the
+   `<area>-<target>` (`settings-users-open`), working directory and relevant environment to the registered
+   `act-decider` role (Claude Code: `agent-view:act-decider`). If unavailable, follow the
+   [act protocol](references/commands.md#step-protocol-act) yourself. Run
+   `agent-view act start --until-testid <id> --save <name> --in <section> --note "…"` once.
+   Choose actions from the latest table until DONE. On BLOCKED use the refreshed table, stopping if the same
+   step blocks twice. Check the saved name with `agent-view act list <section>`. Then, when the flow is worth repeating, chain the
    steps with `act save-use-case <name>-use-case --in <section> …`. A step that act cannot record is a missing act op or a missing test id in the app, never a
    shell script in the store; setup on disk is a fixture in `<section>/fixtures/`
    ([commands](references/commands.md#step-protocol-act)).
