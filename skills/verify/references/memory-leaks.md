@@ -1,9 +1,5 @@
 # Memory leak debugging with `heap`
 
-Read this when the question is "does this action leak?", "why does memory grow?", or a screen gets
-slower every time it is opened. The tool is `agent-view heap`; flags are in
-[`commands.md`](commands.md#memory-heap).
-
 ## The method: three snapshots, one repeated action
 
 A single snapshot proves nothing: every app holds caches, pools and lazily built state that is

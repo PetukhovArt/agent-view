@@ -4,6 +4,7 @@
 
 - Added native act-decider setup for Antigravity CLI and Codex alongside Claude Code, with direct recording and replay through verify when delegation is unavailable.
 
+- Changed verify to check that a completed recording was saved and report missing recordings separately.
 - Changed UI recording to use Balanced at medium effort and visual checks to use a vision model at high effort.
 
 - Added npm provenance: each version is published from the GitHub release workflow through npm trusted publishing, with a signed statement of the commit and workflow that built it
