@@ -48,6 +48,11 @@ Use `bench/run.ts` for token or latency measurements.
 
 ## Commit and release
 
+For README, changelog, version or release changes, check the README sections against the
+existing layout, the changelog format against the latest release and both plugin versions
+against `package.json`. If `~/.claude/skills/_base/package/release.md` is installed, follow
+that standard and require `node ~/.claude/skills/_base/package/check.mjs` to print `ok`.
+
 1. For a user-visible change, add one line under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md)
    beginning with Added, Changed, Fixed, Removed or Breaking:. Commit the change and its entry together.
 2. Runtime changes reach a linked CLI through the build in `dist/`. Keep generated files out of Git.
